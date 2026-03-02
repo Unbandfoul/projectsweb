@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DARK ENGINE FOOLS | @Bawzhhh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --neon: #ff003c; --safe: #00ff41; --bg: #010101; }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body { 
+            background: var(--bg); color: #eee; font-family: 'JetBrains Mono', monospace;
+            background: linear-gradient(rgba(0,0,0,0.9), rgba(20,0,0,0.95)), 
+                        url('https://i.pinimg.com/736x/8e/3c/6e/8e3c6e48c032649a90901e1495c6198a.jpg');
+            background-attachment: fixed; background-size: cover; background-position: center;
+        }
+
+        /* Scanline Effect */
+        body::before {
+            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%);
+            z-index: 999; background-size: 100% 3px; pointer-events: none;
+        }
+
+        .header { 
+            padding: 50px 20px; text-align: center; border-bottom: 3px solid var(--neon);
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(5px);
+        }
+
+        .header h1 { 
+            font-family: 'Orbitron', sans-serif; font-size: 1.8rem; color: #fff; 
+            text-shadow: 0 0 15px var(--neon); letter-spacing: 3px; margin-bottom: 20px;
+        }
+
+        /* FOTO ANIME SADIS DI HEADER */
+        .header-img {
+            width: 100%; max-width: 300px; height: 180px;
+            border: 2px solid var(--neon); border-radius: 10px;
+            object-fit: cover; box-shadow: 0 0 20px var(--neon);
+            margin-bottom: 15px; filter: grayscale(50%) contrast(120%);
+        }
+
+        .container { max-width: 500px; margin: 0 auto; padding: 20px; }
+        .section-title { 
+            font-family: 'Orbitron'; color: var(--neon); margin: 30px 0 15px; 
+            font-size: 11px; letter-spacing: 2px; border-left: 4px solid var(--neon); padding-left: 10px;
+        }
+
+        /* GATEWAY */
+        .card-main { background: rgba(20, 0, 0, 0.9); border: 1px solid var(--safe); padding: 20px; border-radius: 10px; margin-bottom: 30px; }
+        input { 
+            width: 100%; padding: 12px; background: #000; border: 1px solid #333; 
+            color: var(--safe); border-radius: 5px; outline: none; margin-bottom: 10px;
+            font-family: 'JetBrains Mono'; border-left: 3px solid var(--safe);
+        }
+
+        /* TOOL LIST - SCROLL DOWN */
+        .tool-box { 
+            background: rgba(15, 0, 0, 0.95); border: 1px solid #333; padding: 20px; 
+            border-radius: 10px; margin-bottom: 20px; opacity: 0.3; pointer-events: none;
+            transition: 0.4s;
+        }
+        .tool-box.active { opacity: 1; pointer-events: auto; border-color: var(--neon); }
+        .tool-box h3 { font-size: 14px; color: #fff; margin-bottom: 8px; text-transform: uppercase; }
+        .tool-box p { font-size: 10px; color: #888; margin-bottom: 15px; }
+
+        .target-input { border-color: var(--neon) !important; color: var(--neon) !important; border-left-color: var(--neon) !important; }
+
+        .btn-exe { 
+            background: transparent; border: 1px solid var(--neon); color: var(--neon); 
+            padding: 12px; border-radius: 5px; font-family: 'Orbitron'; font-size: 9px; 
+            cursor: pointer; width: 100%; font-weight: bold; transition: 0.3s;
+        }
+        .btn-exe:hover { background: var(--neon); color: #000; box-shadow: 0 0 15px var(--neon); }
+
+        #terminal { 
+            background: #000; border: 1px solid #222; padding: 15px; height: 150px; 
+            overflow-y: auto; font-size: 10px; color: #00ff41; border-radius: 8px; margin-top: 20px;
+        }
+
+        .pair-display { font-size: 22px; color: #fff; text-align: center; margin: 10px 0; font-family: 'Orbitron'; letter-spacing: 5px; }
+        .footer { text-align: center; padding: 40px 0; color: #444; font-size: 8px; letter-spacing: 3px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>DARK ENGINE FOOLS</h1>
+        <img src="https://i.pinimg.com/736x/01/2b/96/012b963e6e8e8e77c4441235332f1442.jpg" alt="Dark Anime" class="header-img">
+        <p style="font-size: 8px; color: var(--neon); letter-spacing: 3px;">BYPASS PROTOCOL V1.0</p>
+    </div>
+
+    <div class="container">
+        
+        <h2 class="section-title">SENDER GATEWAY</h2>
+        <div class="card-main">
+            <div id="status" style="color: var(--safe); font-size: 9px; margin-bottom: 10px; text-align: center;">[ STATUS: OFFLINE ]</div>
+            <input type="text" id="sender-num" placeholder="SENDER NUMBER (62...)">
+            <button class="btn-exe" style="border-color: var(--safe); color: var(--safe);" onclick="connectWA()">LINK BAILEYS</button>
+            <div id="pair-code" class="pair-display"></div>
+        </div>
+
+        <h2 class="section-title">EXPLOIT MODULES</h2>
+
+        <div class="tool-box">
+            <h3>KILL WIFI PANEL</h3>
+            <p>Disconnect target from network using deauth packets bypass.</p>
+            <input type="text" class="target-input" id="t-wifi" placeholder="TARGET IP / GATEWAY">
+            <button class="btn-exe" onclick="exe('WIFI_KILL', 't-wifi')">EXECUTE KILL</button>
+        </div>
+
+        <div class="tool-box">
+            <h3>SPAM NGL.LINK</h3>
+            <p>Flood NGL inbox with thousands of anonymous messages.</p>
+            <input type="text" class="target-input" id="t-ngl" placeholder="NGL USERNAME">
+            <button class="btn-exe" onclick="exe('NGL_SPAM', 't-ngl')">START FLOODING</button>
+        </div>
+
+        <div class="tool-box">
+            <h3>DELAY FORCELOSE</h3>
+            <p>Send corrupted payload to freeze WA & force close target app.</p>
+            <input type="text" class="target-input" id="t-fc" placeholder="TARGET NUMBER (62...)">
+            <button class="btn-exe" onclick="exe('DELAY_FC', 't-fc')">EXECUTE CRASH</button>
+        </div>
+
+        <div class="tool-box">
+            <h3>SPAM PAIRING CODE</h3>
+            <p>Continuous pairing request to freeze target notification bar.</p>
+            <input type="text" class="target-input" id="t-pair" placeholder="TARGET NUMBER (62...)">
+            <button class="btn-exe" onclick="exe('PAIR_SPAM', 't-pair')">START SPAM</button>
+        </div>
+
+        <div class="tool-box">
+            <h3>VIRTEX INJECTOR</h3>
+            <p>Inject 1GB+ virus text to overload target device RAM.</p>
+            <input type="text" class="target-input" id="t-vx" placeholder="TARGET NUMBER (62...)">
+            <button class="btn-exe" onclick="exe('VIRTEX', 't-vx')">INJECT VIRTUAL</button>
+        </div>
+
+        <div id="terminal">
+            [SYSTEM READY] - Waiting for connection...
+        </div>
+
+        <footer class="footer">
+            DARK ENGINE FOOLS &copy; 2026 <br>
+            @BAWZHHH DARK PROTOCOL
+        </footer>
+    </div>
+
+    <script>
+        const term = document.getElementById('terminal');
+        const stat = document.getElementById('status');
+        const pairA = document.getElementById('pair-code');
+        let connected = false;
+
+        function addLog(msg, color="#00ff41") {
+            const time = new Date().toLocaleTimeString();
+            term.innerHTML = `<div>[${time}] > ${msg}</div>` + term.innerHTML;
+        }
+
+        function connectWA() {
+            const num = document.getElementById('sender-num').value;
+            if(!num) { alert("ISI NOMOR SENDER, ASU!"); return; }
+            addLog(`Requesting session for ${num}...`, "#fff");
+            pairA.innerHTML = "WAIT...";
+            setTimeout(() => {
+                const code = Math.random().toString(36).substring(2, 10).toUpperCase();
+                pairA.innerHTML = code;
+                addLog(`CODE GENERATED: ${code}`, "#00ff41");
+                stat.innerHTML = "[ STATUS: CONNECTED ]";
+                stat.style.color = "#00ff41";
+                connected = true;
+                document.querySelectorAll('.tool-box').forEach(b => b.classList.add('active'));
+                alert("CONNECTED! Tools Siap Tempur.");
+            }, 3000);
+        }
+
+        function exe(type, id) {
+            const target = document.getElementById(id).value;
+            if(!target) { alert("TARGET MANA, COK?"); return; }
+            addLog(`INITIATING ${type}...`, "#ff003c");
+            addLog(`TARGET LOCKED: ${target}`, "#fff");
+            setTimeout(() => {
+                addLog(`${type} SUCCESS SEND BUG!`, "#ff003c");
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
